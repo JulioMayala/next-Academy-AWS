@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nube Market · Tienda online</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">☁️ <span>Nube Market</span></div>
+    <nav class="tabs">
+      <button class="tab active" data-view="catalogo">Catálogo</button>
+      <button class="tab" data-view="carrito">Carrito <span id="cart-count" class="badge">0</span></button>
+      <button class="tab" data-view="pedidos">Mis pedidos <span id="orders-count" class="badge">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="view active">
+      <div class="view-head">
+        <h1>Catálogo</h1>
+        <input id="search" type="search" placeholder="Buscar producto…" aria-label="Buscar producto">
+      </div>
+      <div id="products" class="grid"></div>
+    </section>
+
+    <!-- CARRITO + CREAR PEDIDO -->
+    <section id="carrito" class="view">
+      <h1>Carrito</h1>
+      <div class="cart-layout">
+        <div>
+          <ul id="cart-items" class="cart-list"></ul>
+          <p id="cart-empty" class="muted">Tu carrito está vacío. Añade productos desde el catálogo.</p>
+          <div class="total">Total: <strong id="cart-total">0,00 €</strong></div>
+        </div>
+
+        <form id="order-form" class="card form">
+          <h2>Crear pedido</h2>
+          <label>Nombre completo
+            <input name="nombre" required minlength="3" autocomplete="name">
+          </label>
+          <label>Email
+            <input name="email" type="email" required autocomplete="email">
+          </label>
+          <label>Dirección de envío
+            <input name="direccion" required minlength="5" autocomplete="street-address">
+          </label>
+          <label>Método de envío
+            <select name="envio">
+              <option value="estandar">Estándar (3-5 días) · gratis</option>
+              <option value="express">Express (24 h) · 4,99 €</option>
+            </select>
+          </label>
+          <button type="submit" class="btn primary" id="submit-order">Confirmar pedido</button>
+          <p id="form-msg" class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- PEDIDOS -->
+    <section id="pedidos" class="view">
+      <div class="view-head">
+        <h1>Mis pedidos</h1>
+        <div class="filters">
+          <label>Estado
+            <select id="status-filter">
+              <option value="todos">Todos</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="preparando">Preparando</option>
+              <option value="enviado">Enviado</option>
+              <option value="entregado">Entregado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </label>
+          <label>Buscar por ID
+            <input id="order-search" type="search" placeholder="NM-…">
+          </label>
+        </div>
+      </div>
+      <p id="orders-empty" class="muted">Todavía no has hecho ningún pedido.</p>
+      <div id="orders" class="orders"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    Práctica final · Microservicios serverless en AWS · Desplegado en Amazon S3 (sitio web estático)
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
