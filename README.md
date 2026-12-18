@@ -1,5 +1,7 @@
 # Nube Market · Tienda online en Amazon S3
 
+**Web desplegada en Amazon S3:** http://julio-ayala-next-bucket.s3-website-us-east-1.amazonaws.com
+
 Práctica final del taller **Microservicios serverless en AWS** (UPM).
 
 Tienda online sencilla que permite **crear pedidos y ver su estado**. Es una web 100 % frontend
